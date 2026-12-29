@@ -31,10 +31,62 @@
 }
 @layer utilities;
 .stApp {
+  isolation: isolate;
   color-scheme: dark;
   color: #f2f1ff;
   background: radial-gradient(ellipse at 14% 2%, #211b4a 0%, transparent 44%), radial-gradient(ellipse at 96% 65%, #152047 0%, transparent 43%), #0b0f1e;
 }
+/* Two decorative layers drift behind the app content at different speeds. */
+.stApp::before,
+.stApp::after {
+  content: "";
+  position: fixed;
+  inset: -2rem;
+  z-index: -1;
+  pointer-events: none;
+  --qa-particle-drift-x: 1.75rem;
+  --qa-particle-drift-y: 1.5rem;
+}
+
+.stApp::before {
+  background-image:
+    radial-gradient(circle at 8% 13%, #c7aaffb3 1px, transparent 2px),
+    radial-gradient(circle at 35% 42%, #afa4ff99 1px, transparent 2px),
+    radial-gradient(circle at 63% 21%, #b3c9ffb3 1px, transparent 2px),
+    radial-gradient(circle at 92% 57%, #ccb6ff99 1px, transparent 2px),
+    radial-gradient(circle at 18% 79%, #b7cbff99 1px, transparent 2px),
+    radial-gradient(circle at 57% 91%, #c7aaff99 1px, transparent 2px);
+  background-size: 26rem 21rem;
+  opacity: .65;
+  animation: qa-particle-float 8s ease-in-out -3s infinite alternate;
+}
+
+.stApp::after {
+  background-image:
+    radial-gradient(circle at 12% 68%, #cdb1ffd9 1.5px, #a685f74d 3px, transparent 7px),
+    radial-gradient(circle at 41% 17%, #b8ccffd9 1.5px, #86a3ff4d 3px, transparent 7px),
+    radial-gradient(circle at 68% 73%, #cdb1ffd9 1.5px, #a685f74d 3px, transparent 7px),
+    radial-gradient(circle at 92% 34%, #b8ccffd9 1.5px, #86a3ff4d 3px, transparent 7px);
+  background-size: 33rem 28rem;
+  opacity: .75;
+  animation: qa-particle-float 12s ease-in-out -4s infinite alternate-reverse;
+}
+
+@keyframes qa-particle-float {
+  from { transform: translate(calc(-1 * var(--qa-particle-drift-x)), var(--qa-particle-drift-y)); }
+  to { transform: translate(var(--qa-particle-drift-x), calc(-1 * var(--qa-particle-drift-y))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp::before,
+  .stApp::after {
+    --qa-particle-drift-x: .55rem;
+    --qa-particle-drift-y: .45rem;
+    animation-duration: 16s;
+    animation-delay: -6s;
+  }
+}
+
 [data-testid="stHeader"] {
   background: transparent;
 }
@@ -63,11 +115,8 @@
   @supports (color: color-mix(in lab, red, red)) {
     --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-black) 35%, transparent) var(--tw-shadow-alpha), transparent);
   }
-  --tw-backdrop-blur: blur(var(--blur-xl));
-  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   padding: clamp(1.5rem, 5vw, 2.75rem);
-  background: linear-gradient(112deg, #252046e0 0%, #24234dbe 54%, #32255ad9 100%);
+  background: transparent;
 }
 .qa-hero-copy {
   position: relative;
@@ -174,11 +223,8 @@
   @supports (color: color-mix(in lab, red, red)) {
     --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-black) 40%, transparent) var(--tw-shadow-alpha), transparent);
   }
-  --tw-backdrop-blur: blur(var(--blur-xl));
-  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   padding: clamp(1rem, 3vw, 1.65rem);
-  background: linear-gradient(145deg, #202644da 0%, #151a30e3 70%);
+  background: transparent;
 }
 .st-key-qa-panel .qa-panel-title {
   font-size: var(--text-lg);
@@ -249,7 +295,7 @@
     --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-black) 15%, transparent) var(--tw-shadow-alpha), transparent);
   }
   max-width: min(100% - 3rem, 42rem);
-  background: #323952a8;
+  background: #9ba6e51f;
   color: #f3f0fa;
   overflow-wrap: anywhere;
 }
@@ -260,7 +306,7 @@
   @supports (color: color-mix(in lab, red, red)) {
     border-color: color-mix(in oklab, var(--color-violet-200) 30%, transparent);
   }
-  background: linear-gradient(135deg, #474088, #513c77);
+  background: #a98bf82b;
 }
 .qa-speaker {
   margin-bottom: calc(var(--spacing) * 1);
@@ -306,7 +352,7 @@
     border-color: color-mix(in oklab, var(--color-indigo-200) 20%, transparent);
   }
   min-height: 3rem;
-  background: #10152a;
+  background: transparent;
 }
 .st-key-qa-panel [data-baseweb="input"]:focus-within, .st-key-qa-panel [data-testid="stTextInputRootElement"]:focus-within {
   border-color: #b7a0ff;
@@ -336,13 +382,13 @@
     --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-violet-950) 40%, transparent) var(--tw-shadow-alpha), transparent);
   }
   min-height: 3rem;
-  background: linear-gradient(135deg, #c7b2ff, #ab8afa);
-  color: #18122b;
+  background: #ab8afa26;
+  color: #f2e9ff;
   font-weight: 700;
   white-space: nowrap;
 }
 .st-key-qa-panel [data-testid="stFormSubmitButton"] button:hover {
-  background: #d4c2ff;
+  background: #c7b2ff40;
 }
 .st-key-qa-panel [data-testid="stFormSubmitButton"] button p {
   font-weight: 700;
@@ -373,10 +419,7 @@
   @supports (color: color-mix(in lab, red, red)) {
     --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-black) 20%, transparent) var(--tw-shadow-alpha), transparent);
   }
-  --tw-backdrop-blur: blur(var(--blur-lg));
-  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-  background: #202643b3;
+  background: transparent;
   color: #cbc7df;
 }
 .qa-notice-icon {
