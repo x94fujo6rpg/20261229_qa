@@ -1,0 +1,220 @@
+/* 僅匯入 Tailwind 的主題與工具類別，避免全域 reset 影響 Streamlit 元件。 */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+.stApp {
+  color-scheme: dark;
+  color: #f2f1ff;
+  background:
+    radial-gradient(ellipse at 14% 2%, #211b4a 0%, transparent 44%),
+    radial-gradient(ellipse at 96% 65%, #152047 0%, transparent 43%),
+    #0b0f1e;
+}
+
+[data-testid="stHeader"] { background: transparent; }
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 62rem;
+  padding: clamp(3.75rem, 8vw, 5rem) clamp(1rem, 4vw, 2.25rem) 2rem;
+}
+
+.st-key-qa-shell {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  gap: 1.15rem;
+}
+
+.qa-hero {
+  @apply relative isolate overflow-hidden rounded-3xl border border-violet-200/20 shadow-2xl shadow-black/35 backdrop-blur-xl;
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  background: linear-gradient(112deg, #252046e0 0%, #24234dbe 54%, #32255ad9 100%);
+}
+
+.qa-hero-copy { @apply relative z-10; }
+
+.qa-brand {
+  @apply flex items-center gap-2.5 text-sm font-semibold tracking-wider;
+  margin: 0 0 0.85rem;
+  color: #d4c7fc;
+}
+
+.qa-brand span {
+  @apply grid size-7 place-items-center rounded-lg border border-violet-200/25 shadow-lg shadow-violet-950/35;
+  background: #a781fe26;
+}
+
+.qa-hero h1 {
+  margin: 0;
+  padding: 0;
+  color: #fbf8ff;
+  font-family: inherit;
+  font-size: clamp(1.85rem, 5.5vw, 3.4rem);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.qa-intro {
+  @apply text-base leading-relaxed;
+  margin: 0.9rem 0 0;
+  color: #d0c9e6;
+}
+
+/* 純 CSS 光暈和軌道，保持標題區的文字可讀。 */
+.qa-orbit {
+  @apply pointer-events-none absolute rounded-full;
+  top: -4.2rem;
+  right: -0.5rem;
+  width: 22rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ab82fa59 2%, #8464ef29 34%, transparent 69%);
+}
+
+.qa-orbit::before,
+.qa-orbit::after {
+  @apply absolute rounded-full border border-violet-200/20;
+  content: "";
+  inset: 15%;
+  transform: rotate(-33deg) scaleY(.46);
+}
+
+.qa-orbit::after { transform: rotate(40deg) scaleY(.65); }
+
+.qa-orbit span {
+  @apply absolute size-2 rounded-full;
+  top: 33%;
+  left: 70%;
+  background: #f1d8ff;
+  box-shadow: 0 0 14px 3px #b68afe99, -118px 38px 0 -2px #d9b4ff, 37px 88px 0 -2px #a995ff;
+}
+
+.st-key-qa-panel {
+  @apply rounded-3xl border border-indigo-200/15 shadow-2xl shadow-black/40 backdrop-blur-xl;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  background: linear-gradient(145deg, #202644da 0%, #151a30e3 70%);
+}
+
+.st-key-qa-panel .qa-panel-title {
+  @apply text-lg font-semibold;
+  margin: 0;
+  padding: 0 0 0.85rem;
+  border-bottom: 1px solid #c4c9ff22;
+  color: #f2f1ff;
+  font-family: inherit;
+}
+
+.st-key-qa-log { scrollbar-color: #5d5987 transparent; }
+
+.qa-message { @apply flex items-start gap-3; }
+.qa-message--user { @apply flex-row-reverse; }
+
+.qa-avatar {
+  @apply grid size-9 shrink-0 place-items-center rounded-xl border border-violet-200/25 text-sm font-semibold shadow-lg shadow-black/20;
+  background: #8b6bd83a;
+  color: #f2e8ff;
+}
+
+.qa-message--user .qa-avatar { background: #5755c64a; }
+
+.qa-bubble {
+  @apply rounded-2xl rounded-tl-sm border border-indigo-200/15 px-4 py-3 shadow-lg shadow-black/15;
+  max-width: min(100% - 3rem, 42rem);
+  background: #323952a8;
+  color: #f3f0fa;
+  overflow-wrap: anywhere;
+}
+
+.qa-message--user .qa-bubble {
+  @apply rounded-tl-2xl rounded-tr-sm border-violet-200/30;
+  background: linear-gradient(135deg, #474088, #513c77);
+}
+
+.qa-speaker {
+  @apply mb-1 text-xs font-semibold;
+  color: #dccaff;
+}
+
+.qa-message-text {
+  @apply text-sm leading-relaxed;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.qa-source,
+.qa-example {
+  @apply text-xs leading-relaxed;
+  margin: 0.55rem 0 0;
+  color: #d6cce9;
+}
+
+.qa-source {
+  padding-top: 0.5rem;
+  border-top: 1px solid #d7c7ff33;
+}
+
+.qa-source strong { margin-right: 0.3rem; }
+
+/* 表單仍使用 Streamlit 元件，保留鍵盤送出與原生焦點行為。 */
+.st-key-qa-panel [data-testid="stForm"] {
+  border-top: 1px solid #c4c9ff22;
+  padding-top: 1rem;
+}
+
+.st-key-qa-panel [data-baseweb="input"],
+.st-key-qa-panel [data-testid="stTextInputRootElement"] {
+  @apply rounded-xl border border-indigo-200/20;
+  min-height: 3rem;
+  background: #10152a;
+}
+
+.st-key-qa-panel [data-baseweb="input"]:focus-within,
+.st-key-qa-panel [data-testid="stTextInputRootElement"]:focus-within { border-color: #b7a0ff; }
+
+.st-key-qa-panel input {
+  color: #f6f2ff;
+  background: transparent;
+}
+
+.st-key-qa-panel input::placeholder { color: #adaeca; }
+.st-key-qa-panel [data-testid="stTextInput"] small,
+.st-key-qa-panel [data-testid="stWidgetInstructions"],
+.st-key-qa-panel [data-testid="stTextInputClearButton"] { color: #c5bbdc; }
+
+.st-key-qa-panel [data-testid="stFormSubmitButton"] button {
+  @apply rounded-xl border border-violet-200/40 shadow-lg shadow-violet-950/40;
+  min-height: 3rem;
+  background: linear-gradient(135deg, #c7b2ff, #ab8afa);
+  color: #18122b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.st-key-qa-panel [data-testid="stFormSubmitButton"] button:hover { background: #d4c2ff; }
+.st-key-qa-panel [data-testid="stFormSubmitButton"] button p { font-weight: 700; }
+.st-key-qa-panel [data-testid="stFormSubmitButton"] button:focus-visible {
+  outline: 2px solid #ece2ff;
+  outline-offset: 3px;
+}
+
+.st-key-qa-panel [data-testid="stSpinner"] { color: #e6ddfa; }
+
+.qa-notice {
+  @apply flex items-start gap-3 rounded-2xl border border-indigo-200/15 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur-lg;
+  background: #202643b3;
+  color: #cbc7df;
+}
+
+.qa-notice-icon {
+  @apply grid size-6 shrink-0 place-items-center rounded-full border border-violet-200/30 text-xs font-bold;
+  color: #e1d1ff;
+}
+
+.qa-notice p { @apply text-sm leading-relaxed; margin: 0; }
+.qa-notice strong { color: #f0e9ff; }
+
+@media (max-width: 640px) {
+  .qa-orbit { right: -8rem; opacity: .58; }
+  .qa-message { gap: .55rem; }
+  .st-key-qa-panel [data-testid="stForm"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-qa-panel [data-testid="stForm"] [data-testid="stColumn"] { min-width: 100%; }
+}
